@@ -2,6 +2,8 @@
 
 Instructions for Grok. Move the whole Highlands trip app into this project. Keep all its content and behaviour, and rebuild its interface from this project's components.
 
+**Model routing:** Use **Claude Opus 5.6** for all frontend/UI migration, markup, CSS, and visual polish; use **Gemini Neon** for data export/import, backend APIs, database storage, auth, and tests (see `README.md`).
+
 Read `DESIGN.md` first. Class names below come from the shared stylesheets (`investments/investments.css`, `app/app.css`, `tesla/tesla.css`). Do not create a second design system.
 
 The old site already uses Fraunces, off-white and gold, so it can look finished when it isn't. **Do not paste its CSS or HTML templates across.** Port its data and calculations, then write new markup.

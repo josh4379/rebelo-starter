@@ -11,6 +11,11 @@ A personal private web app (installable PWA) with four integrated modules:
 
 ## For Your AI Assistant (Grok Bot)
 
+> **MODEL ROUTING RULE**
+>
+> - **Use Claude Opus 5.6 for all frontend & UI work** — layouts, CSS, design migration (`DESIGN.md` / `DESIGN_MIGRATION.md`), components, visual polish, and Blender 3D Tesla customization (on medium effort).
+> - **Use Gemini Neon for everything else** — backend APIs, Vercel deployment, database migrations, Trading 212 / Crypto / Tesla / Telegram integrations, auth/passkeys, testing, and security/privacy audits.
+
 > **CRITICAL WORKFLOW RULE — Build & Present the Live App FIRST! Do NOT block on API keys.**
 >
 > 1. **Do NOT ask the owner for Trading 212, Crypto, Tesla, or Telegram credentials upfront.**
