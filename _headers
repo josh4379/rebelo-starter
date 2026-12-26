@@ -1,0 +1,235 @@
+/sw.js
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/family-tree*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+  Cache-Control: public, no-cache
+
+/family-tree/family-tree.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/family-tree/family-tree.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/family-tree/world-land.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/family-tree/regions.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/family-tree/artifacts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/family-tree/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Public static images: short-to-medium cache with background revalidation.
+/assets/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/icon-*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Self-hosted fonts are renamed if replaced, so browsers can keep them.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/error-reporter.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/rebelo-crest-nav.png
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/investments
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/investments/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Dashboard code, styles and fonts: the page asks for these with ?v= numbers that
+# change on every edit (and fonts are renamed if replaced), so the phone can keep
+# them. The page itself (/investments/) stays no-store, which is how it notices a deploy.
+/investments/investments.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/investments/portfolio.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/investments/theme.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/investments/investments.css
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/investments/*-logo.*
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/investments/fonts/*
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/api/investments/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/app
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/app/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/app/app.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/app/session.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/app/app.css
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/app/tessie-thumb.webp
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/app/icon-*.png
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/app/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/tesla
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/tesla/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/tesla/tesla.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/tesla.css
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/car3d.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/map.js
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/model-y.glb
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/model-y-top.webp
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/model-y-front-*.webp
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/tesla/vendor/*
+  ! Cache-Control
+  Cache-Control: private, max-age=31536000, immutable
+
+/api/tesla/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  Cache-Control: private, no-cache
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/.well-known/appspecific/com.tesla.3p.public-key.pem
+  Content-Type: application/x-pem-file
+  Cache-Control: public, max-age=3600

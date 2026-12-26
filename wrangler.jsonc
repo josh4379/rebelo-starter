@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rebelo-starter",
+  "main": "worker.js",
+  // Runs before every deploy: a failing test stops it and the live site stays as it was.
+  "build": { "command": "npm test" },
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/", "/api/*", "/family-tree/mother", "/family-tree/mother/"]
+  },
+  "d1_databases": [
+    { "binding": "INVESTMENTS_DB", "database_name": "rebelo-starter-db", "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID", "migrations_dir": "migrations" }
+  ],
+  "routes": [
+    { "pattern": "your-domain.com/*", "zone_name": "your-domain.com" },
+    { "pattern": "www.your-domain.com/*", "zone_name": "your-domain.com" }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,19 @@
+# Never served as static files by the Worker.
+.git
+.gitignore
+.DS_Store
+.assetsignore
+.wrangler
+.claude
+node_modules
+package.json
+package-lock.json
+AGENTS.md
+DESIGN.md
+README.md
+worker.js
+wrangler.jsonc
+functions
+migrations
+tests
+ios-app

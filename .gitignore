@@ -1,0 +1,8 @@
+.DS_Store
+.wrangler
+node_modules
+ios-app/node_modules
+ios-app/ios/App/Pods
+ios-app/ios/App/build
+
+/family-tree/people/
