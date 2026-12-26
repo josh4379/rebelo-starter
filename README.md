@@ -133,11 +133,21 @@ Before building or migrating any page:
 
 ### 2. Connecting Crypto (Instructions for Grok)
 
-The database already includes schema-only tables for crypto reports, holdings, realised results, and cash flows (`migrations/0002_crypto_schema.sql`). When the owner is ready to add crypto:
+The database already includes schema-only tables for crypto reports, holdings, realised results, and cash flows (`migrations/0002_crypto_schema.sql`). When the owner is ready to add crypto, ask where their crypto is held and use the best-fit option (or combine them):
 
-1. **Ask the owner where their crypto is held** (e.g. Coinbase, Kraken, Binance, Ledger/hardware wallets, or a tax/portfolio tracker like Koinly/CoinTracker).
-2. **If their exchange(s) or tracker offer read-only APIs**, wire up a read-only sync endpoint (following the same read-only allow-list pattern as Trading 212) to populate the crypto tables or live holdings.
-3. **If they use hardware wallets or a service without a convenient API**, guide them through exporting CSV transaction/realised-gain reports and writing a clean one-time import script into `crypto_reports`, `crypto_holdings`, `crypto_asset_results`, and `crypto_cash_flows` (never commit personal CSVs or financial numbers to the repo).
+1. **Watch-Only Public Wallet Addresses (Recommended for self-custody / hardware wallets)**
+   - Ask the owner for their **public wallet address(es)** (or Bitcoin `xpub`/`zpub` for HD wallets) — **never** private keys or seed phrases.
+   - Store the wallet addresses privately in the database (`settings` table), never in committed repo files.
+   - Pull live balances and on-chain transaction history directly from free public blockchain endpoints (no paid third-party tracker needed):
+     - **Bitcoin**: `mempool.space/api` or `blockstream.info/api` (no API key required)
+     - **Ethereum / EVM chains** (ETH, Base, Arbitrum, Polygon): public JSON-RPC endpoints or free Blockscout / Etherscan APIs
+     - **Solana**: public Solana JSON-RPC
+     - **Live GBP prices**: CoinGecko or Yahoo Finance
+   - On-chain transfers give exact quantities and timestamps, so estimate cost basis using historical daily prices at each deposit timestamp — or combine with exchange read-only APIs / CSV exports below for exact purchase prices.
+2. **Exchange Read-Only APIs (Coinbase, Kraken, Binance, etc.)**
+   - If their crypto is held on an exchange (or tracker) with read-only APIs, wire up a read-only sync endpoint (following the same read-only allow-list pattern as Trading 212) to populate live holdings and history.
+3. **CSV Export Fallback**
+   - If a service has no convenient API, guide the owner through exporting CSV transaction or realised-gain reports and running a clean one-time import script into `crypto_reports`, `crypto_holdings`, `crypto_asset_results`, and `crypto_cash_flows` (never commit personal CSVs or financial numbers to the repo).
 
 ---
 
